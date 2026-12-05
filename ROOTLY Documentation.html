@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROOTLY Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#F7F8F2;--soft:#EEF1E8;--card:#FFFFFF;--ink:#1D2B24;--mute:#5E6D63;--line:#E2E7D9;--forest:#244C3A;--bot:#477A55;--sage:#A8B99A;--lime:#C5DC75;--amber:#D9A441;--coral:#D97757;--code:#EEF1E8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201A;--soft:#16291F;--card:#1A3025;--ink:#EEF1E8;--mute:#A8B99A;--line:#2A4538;--code:#122219;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10201A;--soft:#16291F;--card:#1A3025;--ink:#EEF1E8;--mute:#A8B99A;--line:#2A4538;--code:#122219;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 Manrope,Inter,system-ui,sans-serif;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{line-height:1.2;margin:0}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.86em}
+code{background:var(--code);padding:.1em .4em;border-radius:6px}
+pre{background:var(--forest);color:#EEF1E8;padding:16px 18px;border-radius:14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+.hero{position:relative;overflow:hidden;background:var(--forest);color:#fff;padding:56px 24px 64px}
+.rings{position:absolute;left:-90px;top:-90px;opacity:.12;pointer-events:none;animation:spin 60s linear infinite}
+.hero-in{position:relative;max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--lime);font-weight:800;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;margin:14px 0 10px}
+.hero p{color:var(--sage);max-width:480px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700}
+.tree{width:min(260px,60vw);height:auto}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+.fall{transform-box:fill-box;transform-origin:center;animation:fall 7s ease-in infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translate(-22px,80px) rotate(140deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 24px;display:grid;grid-template-columns:200px 1fr;gap:32px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:flex;flex-direction:column;gap:2px}
+nav.toc a{color:var(--mute);text-decoration:none;font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px;border-left:3px solid transparent;transition:.2s}
+nav.toc a:hover{background:var(--soft);color:var(--ink)}
+nav.toc a.on{background:var(--forest);color:#fff;border-left-color:var(--lime)}
+section{background:var(--card);border-radius:20px;padding:26px;margin-bottom:20px;box-shadow:0 1px 2px rgba(0,0,0,.04);outline:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+section:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(36,76,58,.5)}
+h2{font-size:24px;font-weight:800;color:var(--forest);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+h2 i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--lime);color:var(--forest);font-size:15px;font-weight:800}
+h3{font-size:16px;font-weight:800;color:var(--bot);margin:22px 0 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--lime)}:root:not([data-theme="light"]) h3{color:var(--sage)}}
+:root[data-theme="dark"] h2{color:var(--lime)}:root[data-theme="dark"] h3{color:var(--sage)}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;background:var(--forest);color:#fff;padding:9px 12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0}
+.node{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;font-size:13px;text-align:center}
+.node small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.arrow{color:var(--bot);font-weight:800;animation:pulse 2s ease-in-out infinite}
+.arrow:nth-of-type(2){animation-delay:.5s}.arrow:nth-of-type(3){animation-delay:1s}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
+.sw div{border-radius:14px;padding:30px 10px 10px;font-size:12px;font-weight:800;transition:transform .2s}
+.sw div:hover{transform:scale(1.05)}
+.sw small{display:block;font-weight:500;opacity:.8}
+.note{background:var(--soft);border-left:4px solid var(--amber);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+footer{position:relative;margin-top:30px;padding:70px 20px 28px;text-align:center;color:var(--mute);font-size:13px}
+footer svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px;opacity:.9}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav.toc{display:none}.hero{padding:40px 20px 48px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media print{.hero,footer{display:none}nav.toc{display:none}.wrap{display:block}section{break-inside:avoid;box-shadow:none}.js .rv{opacity:1;transform:none}}
+</style></head>
+<body>
+<header class="hero">
+<svg class="rings" width="360" height="360" viewBox="0 0 100 100" fill="none" stroke="#C5DC75" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="12"/></svg>
+<div class="hero-in"><div>
+<div class="eyebrow"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#C5DC75"/><path d="M16 4c6 3 8 9 0 15C8 13 10 7 16 4Z" fill="#244C3A"/><path d="M16 19v7m0-3-5 3m5-3 5 3" stroke="#244C3A" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>ROOTLY</div>
+<h1>Technical Documentation</h1>
+<p>Understand Your Soil. How the ESP32, InfluxDB, FastAPI and the React dashboard fit together.</p>
+<div class="chips"><span>Version 1.0</span><span>ESP32 → InfluxDB → FastAPI → React</span></div></div>
+<svg class="tree" viewBox="0 0 200 200" role="img" aria-label="Tree illustration"><ellipse cx="100" cy="186" rx="74" ry="9" fill="#fff" opacity=".08"/><path d="M100 186c-12 4-24 10-34 12M100 186c10 5 22 10 36 12M100 186v12" stroke="#A8B99A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".8"/><circle cx="66" cy="197" r="2.4" fill="#C5DC75"/><circle cx="136" cy="197" r="2.4" fill="#C5DC75"/><circle cx="100" cy="197" r="2.4" fill="#C5DC75"/><path d="M94 186C96 156 95 134 91 108L109 108C105 134 104 156 106 186Z" fill="#9A7B58"/><path d="M99 140L76 114M101 128L128 104" stroke="#9A7B58" stroke-width="6" stroke-linecap="round"/><g class="sway"><circle cx="100" cy="66" r="42" fill="#477A55"/><circle cx="66" cy="92" r="30" fill="#477A55"/><circle cx="134" cy="92" r="30" fill="#477A55"/><circle cx="100" cy="96" r="34" fill="#5E9468"/><circle cx="78" cy="62" r="24" fill="#5E9468"/><circle cx="124" cy="60" r="22" fill="#5E9468"/><g fill="#C5DC75" opacity=".85"><circle cx="88" cy="52" r="5"/><circle cx="118" cy="76" r="4"/><circle cx="70" cy="96" r="4"/><circle cx="132" cy="100" r="5"/><circle cx="104" cy="38" r="4"/></g></g><ellipse class="fall" cx="70" cy="110" rx="5" ry="2.6" fill="#C5DC75"/><ellipse class="fall" style="animation-delay:3s" cx="136" cy="104" rx="5" ry="2.6" fill="#C5DC75"/></svg>
+</div></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents"><a href="#overview">Overview</a><a href="#hardware">Hardware</a><a href="#setup">Setup</a><a href="#backend">Backend</a><a href="#frontend">Frontend</a><a href="#battery">Battery</a><a href="#ops">Security &amp; support</a></nav>
+<main>
+
+<section id="overview" class="rv"><h2><i>1</i>Overview</h2>
+<p>ROOTLY monitors soil moisture, temperature and air humidity. An ESP32 writes a reading to InfluxDB Cloud every 30 seconds, a FastAPI backend reads it with a read-only token, and the React dashboard polls the API. The browser never talks to InfluxDB and never sees its token.</p>
+<div class="flow"><div class="node">ESP32<small>DHT11 + soil sensor</small></div><span class="arrow">→</span><div class="node">InfluxDB Cloud<small>measurement: environment</small></div><span class="arrow">→</span><div class="node">FastAPI<small>REST, calibration</small></div><span class="arrow">→</span><div class="node">React dashboard<small>polls every 30 s</small></div></div>
+<pre><code>ROOTLY/
+  backend/app/main.py        API, InfluxDB access, calibration, status logic
+  backend/.env               secrets (git-ignored)
+  frontend/src/              App, context (polling), api, ui, pages/
+  firmware/rootly_esp32/     ESP32 sketch
+  start-backend.bat, start-frontend.bat</code></pre></section>
+
+<section id="hardware" class="rv"><h2><i>2</i>Hardware and firmware</h2>
+<div class="tw"><table><tr><th>Item</th><th>Value</th></tr>
+<tr><td>DHT11 data</td><td>GPIO4</td></tr><tr><td>Soil sensor analog out</td><td>GPIO34 (ADC1)</td></tr>
+<tr><td>Soil sensor power</td><td>GPIO27, on only while reading to reduce corrosion</td></tr>
+<tr><td>Battery divider (optional)</td><td>GPIO35, 2 × 100 kΩ</td></tr><tr><td>Interval</td><td>30 seconds</td></tr></table></div>
+<h3>InfluxDB schema</h3>
+<p>Measurement <code>environment</code>, tag <code>device=esp32-garden</code>, fields <code>temperature</code> (°C), <code>humidity</code> (%), <code>soil_raw</code> (ADC counts) and optional <code>battery_v</code> (volts). The sketch averages 10 soil samples, skips NaN readings, reconnects Wi‑Fi and syncs NTP time (needed for HTTPS). Use a <b>write-only</b> token on the device.</p></section>
+
+<section id="setup" class="rv"><h2><i>3</i>Setup</h2>
+<pre><code># backend
+cd backend &amp;&amp; python -m venv .venv &amp;&amp; .venv/Scripts/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+
+# frontend
+cd frontend &amp;&amp; npm install &amp;&amp; npm run dev   # http://localhost:5173</code></pre>
+<h3>backend/.env</h3>
+<div class="tw"><table><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr>
+<tr><td><code>INFLUXDB_URL / ORG / BUCKET</code></td><td>none</td><td>Your InfluxDB Cloud connection</td></tr>
+<tr><td><code>INFLUXDB_TOKEN</code></td><td>none</td><td><b>Read-only</b> token</td></tr>
+<tr><td><code>INFLUXDB_MEASUREMENT</code></td><td>environment</td><td>Measurement name</td></tr>
+<tr><td><code>INFLUXDB_DEVICE_TAG</code></td><td>device</td><td>Tag key holding the device id</td></tr>
+<tr><td><code>DEVICE_ID</code></td><td>esp32-garden</td><td>Tag value to filter on</td></tr>
+<tr><td><code>CORS_ORIGINS</code></td><td>http://localhost:5173</td><td>Allowed origins</td></tr></table></div>
+<div class="note">If any connection value is empty the backend runs in <b>Demo Mode</b>: sample data, <code>demo: true</code> in every response, and a DEMO MODE badge in the UI. Demo data is never shown as live.</div></section>
+
+<section id="backend" class="rv"><h2><i>4</i>Backend (FastAPI)</h2>
+<h3>Calibration</h3>
+<p>Soil % = (raw − dry) ÷ (wet − dry) × 100, clamped to 0–100. The signed difference handles sensors that rise or fall with moisture; dry and wet must differ and match the chosen direction. Battery % is linear between the empty and full voltage (default 3.3–4.2 V).</p>
+<h3>Status bands</h3>
+<div class="tw"><table><tr><th>Metric</th><th>Bands</th></tr>
+<tr><td>Soil</td><td>&lt;30 Dry · &lt;50 Moderate · &lt;75 Optimal · else Wet</td></tr>
+<tr><td>Temperature</td><td>&lt;12 Cold · ≤28 Comfortable · &lt;35 Warm · else Hot</td></tr>
+<tr><td>Air humidity</td><td>&lt;30 Dry air · ≤60 Comfortable · &lt;80 Humid · else Very humid</td></tr>
+<tr><td>Battery</td><td>below alert Critical · below max(25, alert+10) Low · else Good</td></tr></table></div>
+<h3>Device state</h3>
+<p>Derived from the age of the newest reading, not from InfluxDB being reachable: ≤ 90 s <b>live</b>, ≤ offline timeout (default 120 s) <b>delayed</b>, older or no data <b>offline</b>.</p>
+<h3>REST API</h3>
+<div class="tw"><table><tr><th>Endpoint</th><th>Notes</th></tr>
+<tr><td><code>GET /api/health</code></td><td>status, demo flag</td></tr>
+<tr><td><code>GET /api/dashboard/summary</code></td><td>latest, statuses, 1 h trend, battery, device</td></tr>
+<tr><td><code>GET /api/sensors/latest?limit=10</code></td><td>newest raw readings (last 24 h)</td></tr>
+<tr><td><code>GET /api/sensors/history</code></td><td><code>range</code>=1h|24h|7d|30d or <code>start</code>+<code>end</code> (max 90 days); averaged</td></tr>
+<tr><td><code>GET /api/device/status</code></td><td>state, last seen, per-sensor availability</td></tr>
+<tr><td><code>GET · PUT /api/settings</code></td><td>validated, saved to settings.json</td></tr>
+<tr><td><code>GET /api/analytics/summary</code></td><td>min / max / avg, optional previous-period comparison</td></tr>
+<tr><td><code>GET /api/export/csv</code></td><td>raw readings download</td></tr></table></div>
+<p>Errors: <b>422</b> invalid input, <b>503</b> InfluxDB unavailable (no secrets in the message), <b>500</b> settings not saved. Interactive docs at <code>/docs</code>.</p></section>
+
+<section id="frontend" class="rv"><h2><i>5</i>Frontend (React + Vite + Tailwind)</h2>
+<p><code>usePoll</code> runs a request now and then on an interval, blocks duplicate in-flight requests and drops stale responses. The provider loads settings, applies the theme, polls the summary and raises battery alerts. Pages: Dashboard (tree hero, five metric cards, charts, latest table), Analytics (range, stats, comparison, CSV), Device and Settings (calibration, battery, units, theme).</p>
+<h3>Brand palette (60-30-10)</h3>
+<div class="sw"><div style="background:#F7F8F2;color:#1D2B24;outline:1px solid #E2E7D9">Off-white<small>#F7F8F2</small></div><div style="background:#EEF1E8;color:#1D2B24;outline:1px solid #E2E7D9">Ivory<small>#EEF1E8</small></div><div style="background:#244C3A;color:#fff">Forest<small>#244C3A</small></div><div style="background:#477A55;color:#fff">Botanical<small>#477A55</small></div><div style="background:#A8B99A;color:#1D2B24">Sage<small>#A8B99A</small></div><div style="background:#C5DC75;color:#1D2B24">Lime<small>#C5DC75</small></div><div style="background:#D9A441;color:#1D2B24">Amber<small>#D9A441</small></div><div style="background:#D97757;color:#fff">Coral<small>#D97757</small></div></div></section>
+
+<section id="battery" class="rv"><h2><i>6</i>Battery monitoring</h2>
+<p>Wire battery+ → 100 kΩ → GPIO35 → 100 kΩ → GND, set <code>HAS_BATTERY = true</code> and the device sends <code>battery_v</code>. At or below the alert level (default 10 %) the dashboard shows a red banner, a toast and, if allowed, a browser notification; it re-arms once the battery is above the threshold plus 5 points. Alerts work only while the dashboard is open.</p></section>
+
+<section id="ops" class="rv"><h2><i>7</i>Security and troubleshooting</h2>
+<p>The token lives only in <code>backend/.env</code>. CORS allows only GET and PUT from configured origins.</p>
+<div class="note"><b>Known limit:</b> the API has no authentication, so anyone who can reach it can change settings. Protect it with a private network or an authenticating proxy before going public. Rotate any token ever pasted into chat or source control.</div>
+<div class="tw"><table><tr><th>Symptom</th><th>Fix</th></tr>
+<tr><td>DEMO MODE badge</td><td>A connection value is empty or .env is misplaced; restart uvicorn</td></tr>
+<tr><td>503 error</td><td>Wrong URL, org, bucket or token</td></tr>
+<tr><td>Empty dashboard</td><td>Wrong <code>INFLUXDB_DEVICE_TAG</code> or no data in 24 h</td></tr>
+<tr><td>Device offline</td><td>Check ESP32 power and 2.4 GHz Wi‑Fi</td></tr>
+<tr><td>Soil % looks wrong</td><td>Set dry and wet values in Settings</td></tr>
+<tr><td>Battery “No data”</td><td>Firmware not sending <code>battery_v</code> yet</td></tr></table></div>
+<p>Limits: battery % is a linear estimate, settings are stored in a local file, and automated tests are not included.</p></section>
+</main></div>
+
+<footer><svg viewBox="0 0 256 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#A8B99A" opacity=".35"><path d="M60 90L78 44 96 90Z"/><path d="M170 90L190 50 210 90Z"/></g><g fill="#477A55" opacity=".6"><path d="M10 90L32 30 54 90Z"/><path d="M120 90L146 24 172 90Z"/><path d="M205 90L225 38 245 90Z"/></g><rect y="85" width="256" height="5" fill="#244C3A"/></svg>ROOTLY · Understand Your Soil.</footer>
+
+<script>
+(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(s){io.observe(s)});
+var links=document.querySelectorAll('nav.toc a'),so=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});})();
+</script>
+</body></html>

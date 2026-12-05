@@ -1,0 +1,19 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:#F7F8F2;--soft:#EEF1E8;--card:#FFFFFF;--ink:#1D2B24;--mute:#66756B;--line:#E2E7D9}
+.dark{--bg:#10201A;--soft:#16291F;--card:#1A3025;--ink:#EEF1E8;--mute:#A8B99A;--line:#2A4538}
+body{@apply bg-bg text-ink font-sans antialiased;transition:background .2s}
+:focus-visible{outline:2px solid #477A55;outline-offset:2px}
+.input{@apply w-full rounded-xl border border-line bg-bg px-3 py-2 text-sm}
+.btn{@apply inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2 text-sm font-semibold text-white transition hover:bg-botanical disabled:opacity-50}
+.btn-ghost{@apply inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-medium transition hover:bg-soft}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise{animation:rise .5s ease both}
+.lift{transition:transform .2s ease,box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(36,76,58,.45)}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.lift:hover{transform:none}}
+body{background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:24px 24px}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translate(-22px,80px) rotate(140deg);opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+.fall{transform-box:fill-box;transform-origin:center;animation:fall 7s ease-in infinite}
+@media (prefers-reduced-motion:reduce){.sway,.fall{animation:none}}
