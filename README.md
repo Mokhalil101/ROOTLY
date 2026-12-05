@@ -2,6 +2,7 @@
 
 ROOTLY is an ESP32-based soil and environmental monitoring system. It collects sensor readings and sends them to InfluxDB Cloud, while a FastAPI backend processes the data and provides it to a React dashboard.
 
+
 ## System Architecture
 
 ```text
@@ -313,13 +314,12 @@ frontend/dist/
 
 For production deployment, configure the frontend hosting, backend hosting, API routing, and `CORS_ORIGINS` according to your deployment environment.
 
-## Security
+## Documentation
 
-- Never commit `.env` files.
-- Never expose InfluxDB tokens or Wi-Fi passwords.
-- Use a read-only InfluxDB token for the backend.
-- Use a separate write token for the ESP32 firmware.
-- Keep private credentials outside the public repository.
+For complete technical documentation, architecture,
+hardware setup, API reference, and troubleshooting:
+
+[Open ROOTLY Technical Documentation](./ROOTLY%20Documentation.html)
 
 ## Project Identity
 
